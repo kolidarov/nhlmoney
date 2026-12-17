@@ -1,0 +1,18 @@
+{
+  "name": "route-telegram-product",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Telegram-first product: Telegram bot + Node.js product API + PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check bot.js && node --check core.js && node --check payments.js && node --check db.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "pg": "^8.13.1"
+  }
+}

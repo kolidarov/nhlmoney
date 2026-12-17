@@ -1,0 +1,24 @@
+# Render Blueprint: Node.js Web Service.
+# База данных НЕ создаётся здесь: на бесплатном тарифе Render разрешена только одна активная БД на аккаунт.
+# Строка подключения задаётся вручную в Environment (DATABASE_URL).
+services:
+  - type: web
+    name: route-telegram-product
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_IDS
+        value: "8150133619"
+      - key: TRIAL_DAYS
+        value: "3"

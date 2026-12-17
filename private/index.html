@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#5eb7f9">
+<title>Мои билеты</title>
+<style>
+@font-face{font-family:"TimerDigits";font-weight:700;font-style:normal;font-display:swap;
+  src:url(data:font/ttf;base64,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) format("truetype")}
+/* 1rem = 100 px макета (экран 1185 px), всё масштабируется от ширины колонки --col */
+:root{color-scheme:only light;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+  --st:max(1.9rem,calc(env(safe-area-inset-top,0px) + .3rem));
+  --col:min(100vw - var(--sl) - var(--sr),560px)}
+html{font-size:calc(var(--col)/11.85);-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none}
+/* планшет, ноутбук, ландшафт: колонка подстраивается под высоту окна, чтобы билет помещался на экране */
+@media (min-width:561px){:root{--col:clamp(340px,46vh,640px)}}
+@supports (height:1dvh){@media (min-width:561px){:root{--col:clamp(340px,46dvh,640px)}}}
+@media (min-width:561px) and (max-height:520px){:root{--col:360px}}
+@media (max-width:359px){:root{--col:100vw}}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0 var(--sr) 0 var(--sl);background:#fff;color:#1f1f1f;
+  font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overscroll-behavior-y:none}
+@media(min-width:561px){body{background:#e8eaee}.app{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 .3rem 1.4rem rgba(0,0,0,.10)}}
+.app{width:11.85rem;margin:0 auto;min-height:100vh;min-height:100dvh;overflow-x:clip;padding-bottom:calc(3.2rem + env(safe-area-inset-bottom,0px))}
+
+header{position:fixed;top:0;left:calc(50% + (var(--sl) - var(--sr))/2);transform:translateX(-50%);width:11.85rem;z-index:5;height:calc(var(--st) + 1.93rem);
+  background:linear-gradient(#5eb7f9,#fff)}
+header .in{position:absolute;left:0;right:0;top:var(--st);height:1.75rem;padding:0 .485rem 0 .535rem;display:flex;align-items:center;justify-content:space-between}
+header .t{text-align:center}
+header b{display:block;font-size:.46rem;line-height:.56rem;font-weight:600}
+header span{display:block;margin-top:-.035rem;font-size:.36rem;line-height:.46rem;color:#999ba0}
+.ib{position:relative;width:.58rem;height:.58rem;padding:0;border:0;background:none;color:#1f1f1f;cursor:pointer}
+.ib::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.ib.r{width:.69rem;height:.69rem}
+.ib svg{width:100%;height:100%;display:block}
+
+main{padding-top:calc(var(--st) + 2.07rem);touch-action:pan-y;will-change:transform}
+.ticket{position:relative;margin:0 .95rem;background:#eee;overflow:hidden;border-radius:1.05rem}
+.top{min-height:4.12rem;background:#0596fa;color:#fff;display:flex;flex-direction:column;align-items:center;
+  padding:1.32rem .4rem .5rem;text-align:center;transition:background .3s}
+.top b{display:block;max-width:100%;font-size:.7rem;line-height:.84rem;font-weight:700;overflow-wrap:anywhere}
+.top span{max-width:100%;margin-top:.04rem;font-size:.46rem;line-height:.6rem;font-weight:500;overflow-wrap:anywhere;text-wrap:balance;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.perf{position:relative;height:0}
+.perf i{position:absolute;top:0;width:.24rem;height:.24rem;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.perf i.e{width:.48rem;height:.48rem}
+.bot{padding:2.23rem 0 1.37rem;text-align:center}
+.bot h2{margin:0 0 .43rem;font-size:.58rem;line-height:.7rem;font-weight:700}
+.timer{display:flex;justify-content:center;align-items:flex-start}
+.g{display:flex;flex-direction:column;align-items:center}
+.pair{display:flex;gap:.12rem}
+.d{width:1rem;height:1.62rem;background:#fff;border-radius:.28rem;display:grid;place-items:center;
+  font-family:"TimerDigits","Arial Narrow",sans-serif;
+  font-weight:700;font-size:1rem;line-height:1;font-synthesis:none;color:#222;
+  -webkit-font-smoothing:antialiased}
+.c{position:relative;width:.66rem;height:1.62rem}
+.c i{position:absolute;left:50%;width:.14rem;height:.14rem;border-radius:50%;background:#222;transform:translateX(-50%)}
+.c i:first-child{top:.68rem}.c i:last-child{top:1rem}
+.lbl{margin-top:.07rem;font-size:.36rem;line-height:.46rem;color:#222}
+.ticket.expired .top{background:#8d949b}
+.ticket.expired .d{color:#999ba0}
+.hint{margin-top:1.91rem;font-size:.38rem;line-height:.46rem;color:#999ba0}
+
+h3{margin:.72rem 0 .37rem .47rem;font-size:.56rem;line-height:.68rem;font-weight:700}
+h3.s{margin-top:.6rem}
+.row{min-height:1.66rem;display:flex;align-items:stretch;padding:0 .47rem;gap:.48rem}
+.ic{width:.7rem;flex:none;display:flex;align-items:center;justify-content:center}
+.ic svg{display:block;color:#1f1f1f}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:.12rem 0;border-bottom:max(1px,.02rem) solid #e4e4e4}
+.row.last .tx{border-bottom:0}
+.tx small{font-size:.38rem;line-height:.46rem;color:#999ba0}
+.tx span{font-size:.46rem;line-height:.56rem;color:#1f1f1f;overflow-wrap:anywhere}
+
+.box{margin:0 .36rem;min-height:1.64rem;border-radius:.6rem;background:#f4f3f2;display:flex;align-items:center;
+  justify-content:space-between;padding:0 .48rem 0 .47rem}
+.box b{font-size:.46rem;font-weight:700}
+.box .sum{font-size:.72rem;font-weight:700;white-space:nowrap}
+.box.s{text-decoration:none;color:inherit;margin-top:.37rem;justify-content:flex-start;gap:.51rem;padding-left:.52rem;font-size:.46rem}
+.box.s svg{width:.62rem;height:.62rem;flex:none}
+
+.buy{position:fixed;left:calc(50% + (var(--sl) - var(--sr))/2);bottom:0;transform:translateX(-50%);width:11.85rem;z-index:9;background:#fff;
+  border-radius:.8rem .8rem 0 0;box-shadow:0 -.02rem .2rem rgba(0,0,0,.05);
+  padding:.24rem .24rem calc(.24rem + env(safe-area-inset-bottom,0px))}
+.buy button{width:100%;height:1.65rem;border:0;border-radius:.64rem;background:#eee;color:#1f1f1f;
+  font:600 .46rem/1 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:.18rem}
+.buy svg{width:.5rem;height:.5rem}
+
+/* ---------- выезжающая СНИЗУ панель «Изменить данные» ---------- */
+.edit-bar{
+  position:fixed;
+  left:calc(50% + (var(--sl) - var(--sr))/2);
+  bottom:calc(2.25rem + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%, 200%);
+  width:11.85rem;
+  z-index:4;
+  padding:0 .36rem;
+  box-sizing:border-box;
+  opacity:0;
+  pointer-events:none;
+  transition:transform .3s cubic-bezier(.22,.8,.24,1),opacity .22s ease;
+}
+.edit-bar.open{
+  transform:translate(-50%, 0);
+  opacity:1;
+  pointer-events:auto;
+}
+.edit-btn{
+  width:100%;height:1.24rem;border:0;border-radius:.62rem;
+  background:#e8f4fe;color:#0b74c4;
+  font:600 .44rem/1 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:.22rem;
+  cursor:pointer;transition:background .18s;
+  box-shadow:0 .06rem .3rem rgba(5,150,250,.18);
+}
+.edit-btn svg{width:.44rem;height:.44rem;flex:none}
+.edit-btn:active{background:#d7ebfc}
+
+/* ---------- панель редактирования (шторка снизу) ---------- */
+.sheet-back{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);
+  display:flex;align-items:flex-end;justify-content:center;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet-back[hidden]{display:none}
+.sheet{width:11.85rem;max-height:88vh;max-height:88dvh;background:#fff;border-radius:1rem 1rem 0 0;
+  display:flex;flex-direction:column;box-shadow:0 -.25rem 1.2rem rgba(0,0,0,.18);
+  animation:sheetUp .3s cubic-bezier(.22,.8,.24,1)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:.55rem .5rem .34rem}
+.sheet-h b{font-size:.5rem;line-height:.6rem;font-weight:700}
+.sheet-x{width:.64rem;height:.64rem;border:0;background:#f4f3f2;border-radius:50%;color:#1f1f1f;
+  font-size:.42rem;line-height:1;display:grid;place-items:center;cursor:pointer}
+.sheet-b{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 .5rem .2rem}
+.f{display:flex;flex-direction:column;gap:.12rem;margin-bottom:.34rem}
+.f label{font-size:.36rem;line-height:.44rem;color:#999ba0;padding-left:.04rem}
+.f input{width:100%;height:1rem;border:0;border-radius:.3rem;background:#f4f3f2;padding:0 .32rem;
+  font:500 .46rem/1.15 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#1f1f1f;
+  -webkit-appearance:none;appearance:none}
+.f input::placeholder{color:#c3c5c9}
+.f input:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 max(1px,.03rem) #0596fa}
+.sheet-f{flex:none;display:flex;gap:.3rem;padding:.3rem .5rem calc(.45rem + env(safe-area-inset-bottom,0px));
+  border-top:1px solid #eee}
+.sheet-f button{flex:1;height:1.1rem;border:0;border-radius:.55rem;cursor:pointer;
+  font:600 .44rem/1 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.b-cancel{background:#f4f3f2;color:#1f1f1f}
+.b-save{background:#0596fa;color:#fff}
+.b-save:active{background:#0384dd}
+
+.toast{position:fixed;left:50%;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,.3rem);background:rgba(31,31,31,.92);color:#fff;
+  font-size:.4rem;line-height:.5rem;padding:.3rem .52rem;border-radius:.4rem;z-index:60;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){main{transition:none!important}
+  .edit-bar,.edit-btn,.toast{transition:none!important}
+  .sheet{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="in">
+  <button class="ib" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3M11.5 3.5L3 12l8.5 8.5"/></svg></button>
+  <div class="t"><b>Мои билеты</b><span>Указано местное время</span></div>
+  <button class="ib r" aria-label="Обновить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M3.5 3.5v5h5"/></svg></button>
+</div></header>
+
+<main>
+  <section class="ticket">
+    <div class="top"><b data-field="bus">Автобус 0</b><span data-field="route">Остановка — Остановка</span></div>
+    <div class="perf">
+      <i class="e" style="left:0"></i><i style="left:10%"></i><i style="left:20%"></i><i style="left:30%"></i><i style="left:40%"></i><i style="left:50%"></i><i style="left:60%"></i><i style="left:70%"></i><i style="left:80%"></i><i style="left:90%"></i><i class="e" style="left:100%"></i>
+    </div>
+    <div class="bot">
+      <h2>Срок действия билета</h2>
+      <div class="timer" id="ticketTimer" role="timer" data-expires="{{EXPIRES_MS}}" data-server-now="{{SERVER_NOW_MS}}" aria-label="Осталось 60 минут">
+        <div class="g"><div class="pair"><div class="d" data-digit="0">6</div><div class="d" data-digit="1">0</div></div><div class="lbl">мин</div></div>
+        <div class="c"><i></i><i></i></div>
+        <div class="g"><div class="pair"><div class="d" data-digit="2">0</div><div class="d" data-digit="3">0</div></div><div class="lbl">сек</div></div>
+        <div class="c"><i></i><i></i></div>
+        <div class="g"><div class="pair"><div class="d">0</div><div class="d" data-digit="4">0</div></div><div class="lbl">мс</div></div>
+      </div>
+      <div class="hint" id="ticketHint">Покажите экран контролеру</div>
+    </div>
+  </section>
+
+  <h3>Детали</h3>
+
+  <div class="row">
+    <div class="ic"><svg style="width:.48rem;height:.58rem" viewBox="0 0 48 58" fill="currentColor"><path d="M8 0h21l19 19v31a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z"/><path d="M31 0l17 17H37a6 6 0 0 1-6-6z" fill="#fff"/></svg></div>
+    <div class="tx"><small>Серия и номер</small><span data-field="series">0</span></div>
+  </div>
+  <div class="row">
+    <div class="ic"><svg style="width:.7rem;height:.42rem" viewBox="0 0 70 42"><rect width="70" height="42" rx="10" fill="currentColor"/><text x="35" y="29" text-anchor="middle" fill="#fff" font-size="23" font-weight="800" font-family="Helvetica,Arial" letter-spacing="1">???</text></svg></div>
+    <div class="tx"><small>Регистрационный номер</small><span data-field="reg">0</span></div>
+  </div>
+  <div class="row">
+    <div class="ic"><svg style="width:.6rem;height:.46rem" viewBox="0 0 60 46"><rect width="60" height="46" rx="11" fill="currentColor"/><path d="M11 16h38M11 30h13M31 30h18" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg></div>
+    <div class="tx"><small>Бортовой номер</small><span data-field="board">№0</span></div>
+  </div>
+  <div class="row">
+    <div class="ic"><svg style="width:.6rem;height:.6rem" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="6"><circle cx="30" cy="30" r="27"/><path d="M5 25c15-9 35-9 50 0" stroke-linecap="round"/><path d="M30 38v20" stroke-linecap="round"/><circle cx="30" cy="31" r="8" fill="currentColor" stroke="none"/></svg></div>
+    <div class="tx"><small>Перевозчик</small><span data-field="carrier">0</span></div>
+  </div>
+  <div class="row">
+    <div class="ic"><svg style="width:.6rem;height:.6rem" viewBox="0 0 60 60"><circle cx="30" cy="30" r="30" fill="currentColor"/><path d="M30 14v17l11 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="tx"><small>Действует до</small><span data-field="valid">0</span></div>
+  </div>
+  <div class="row">
+    <div class="ic"><svg style="width:.56rem;height:.6rem" viewBox="0 0 56 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 57V5M3 18L16 5l13 13M40 3v52M27 42l13 13 13-13"/></svg></div>
+    <div class="tx"><small>Направление</small><span data-field="direction">0</span></div>
+  </div>
+  <div class="row last">
+    <div class="ic"><svg style="width:.62rem;height:.48rem" viewBox="0 0 62 48" fill="currentColor"><path fill-rule="evenodd" d="M9 0h44a9 9 0 0 1 9 9v7a8 8 0 0 0 0 16v7a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9v-7a8 8 0 0 0 0-16V9a9 9 0 0 1 9-9zM14 8.500a3.500 3.500 0 1 0 .01 0zm0 11.500a3.500 3.500 0 1 0 .01 0zm0 11.500a3.500 3.500 0 1 0 .01 0z"/></svg></div>
+    <div class="tx"><small>Количество билетов</small><span data-field="count">0</span></div>
+  </div>
+
+  <h3 class="s">Стоимость заказа</h3>
+  <div class="box"><b>Итого</b><span class="sum" data-field="sum">0₽</span></div>
+  <a class="box s" href="#support">
+    <svg viewBox="0 0 62 62" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M9 38V29a22 22 0 0 1 44 0v9"/><rect x="3" y="33" width="14" height="20" rx="6" fill="currentColor" stroke="none"/><rect x="45" y="33" width="14" height="20" rx="6" fill="currentColor" stroke="none"/><path d="M52 52c0 5-6 7-14 7"/></svg>
+    Обратиться в поддержку
+  </a>
+</main>
+
+<div class="buy">
+  <button type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Купить ещё</button>
+</div>
+</div>
+
+<!-- Выезжающая СНИЗУ кнопка (скрыта; появляется при докрутке до конца + потянуть ещё ниже) -->
+<div class="edit-bar" id="editBar" aria-hidden="true">
+  <button type="button" class="edit-btn" id="editBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+    Изменить данные
+  </button>
+</div>
+
+<!-- Панель редактирования (шторка снизу) -->
+<div class="sheet-back" id="sheetBack" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-h">
+      <b id="sheetTitle">Данные билета</b>
+      <button type="button" class="sheet-x" id="sheetClose" aria-label="Закрыть">✕</button>
+    </div>
+    <form class="sheet-b" id="editForm" autocomplete="off">
+      <div id="sheetBody"></div>
+      <div class="sheet-f">
+        <button type="button" class="b-cancel" id="sheetCancel">Отмена</button>
+        <button type="submit" class="b-save">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==================== Свайп в сторону + таймер ==================== */
+(function(){
+  var m=document.querySelector('main'),x0=null,y0=null,dx=0,on=false,id=null;
+  function set(v,anim){m.style.transition=anim?'transform .42s cubic-bezier(.22,.8,.24,1)':'none';m.style.transform='translateX('+v+'px)'}
+  m.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;dx=0;on=false;id=e.pointerId});
+  m.addEventListener('pointermove',function(e){
+    if(x0===null||e.pointerId!==id)return;
+    var mx=e.clientX-x0,my=e.clientY-y0;
+    if(!on){ if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)){on=true;try{m.setPointerCapture(id)}catch(_){}} else return; }
+    dx=mx; set(dx,false);
+  });
+  function end(){ if(x0===null)return; x0=null; if(on){on=false;set(0,true)} }
+  window.addEventListener('resize',function(){x0=null;on=false;set(0,false)});
+  m.addEventListener('pointerup',end);m.addEventListener('pointercancel',end);
+})();
+
+(function(){
+  var timerEl=document.getElementById('ticketTimer');
+  var ticketEl=document.querySelector('.ticket');
+  var hintEl=document.getElementById('ticketHint');
+  var digits=Array.prototype.slice.call(timerEl.querySelectorAll('[data-digit]'));
+  var expiresAt=Number(timerEl.getAttribute('data-expires'));
+  var serverNow=Number(timerEl.getAttribute('data-server-now'));
+  var offset=0;
+  if(expiresAt>0&&serverNow>0){
+    offset=serverNow-Date.now();
+  }else{
+    expiresAt=Date.now()+60*60*1000;
+  }
+  function pad(n){return (n<10?'0':'')+n}
+  var shown=[],lastSec=-1;
+  function tick(){
+    var left=Math.max(0,expiresAt-(Date.now()+offset));
+    var total=Math.floor(left/1000);
+    var mm=Math.min(99,Math.floor(total/60));
+    var v=pad(mm)+pad(total%60)+Math.floor((left%1000)/100);
+    for(var i=0;i<digits.length;i++){
+      if(shown[i]!==v.charAt(i)){shown[i]=v.charAt(i);digits[i].textContent=v.charAt(i)}
+    }
+    if(total!==lastSec){
+      lastSec=total;
+      timerEl.setAttribute('aria-label','Осталось '+mm+' мин '+(total%60)+' сек');
+    }
+    if(left<=0){
+      ticketEl.classList.add('expired');
+      hintEl.textContent='Срок действия билета истёк';
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ==================== Редактирование данных + жест «докрутил до конца → потянул ещё ниже» ==================== */
+(function(){
+  var KEY='ticketFields_v1';
+  var FIELDS=[
+    {k:'bus',      l:'Транспорт',            ph:'Автобус 0'},
+    {k:'route',    l:'Маршрут',              ph:'Остановка — Остановка'},
+    {k:'series',   l:'Серия и номер',        ph:'0000 000000'},
+    {k:'reg',      l:'Регистрационный номер',ph:'0000 0000'},
+    {k:'board',    l:'Бортовой номер',       ph:'№0'},
+    {k:'carrier',  l:'Перевозчик',           ph:'Название перевозчика'},
+    {k:'valid',    l:'Действует до',         ph:'00:00'},
+    {k:'direction',l:'Направление',          ph:'Туда'},
+    {k:'count',    l:'Количество билетов',   ph:'1'},
+    {k:'sum',      l:'Стоимость заказа',     ph:'0₽'}
+  ];
+
+  var data={};
+  try{ var raw=localStorage.getItem(KEY); if(raw) data=JSON.parse(raw)||{}; }catch(e){ data={}; }
+
+  function node(k){ return document.querySelector('[data-field="'+k+'"]'); }
+  function applyAll(){
+    for(var i=0;i<FIELDS.length;i++){
+      var f=FIELDS[i], n=node(f.k);
+      if(n && typeof data[f.k]==='string' && data[f.k]!=='') n.textContent=data[f.k];
+    }
+  }
+  applyAll();
+
+  /* ---------- ссылки на элементы ---------- */
+  var bar=document.getElementById('editBar');
+  var editBtn=document.getElementById('editBtn');
+  var back=document.getElementById('sheetBack');
+  var form=document.getElementById('editForm');
+  var body=document.getElementById('sheetBody');
+  var toastEl=document.getElementById('toast');
+  var toastTimer=null;
+
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove('on'); },1800);
+  }
+
+  /* ---------- построение формы ---------- */
+  var inputs={};
+  for(var i=0;i<FIELDS.length;i++){
+    (function(f){
+      var wrap=document.createElement('div'); wrap.className='f';
+      var lab=document.createElement('label'); lab.setAttribute('for','f_'+f.k); lab.textContent=f.l;
+      var inp=document.createElement('input');
+      inp.type='text'; inp.id='f_'+f.k; inp.maxLength=80;
+      inp.setAttribute('autocomplete','off');
+      inp.setAttribute('enterkeyhint','done');
+      inp.placeholder=f.ph;
+      wrap.appendChild(lab); wrap.appendChild(inp);
+      body.appendChild(wrap);
+      inputs[f.k]=inp;
+    })(FIELDS[i]);
+  }
+
+  /* ---------- показ/скрытие выезжающей СНИЗУ панели ---------- */
+  var barH=0;
+  var THRESHOLD=40;
+  var HIDDEN_OFFSET=200;
+
+  function measureBar(){
+    barH=bar.offsetHeight || 0;
+    THRESHOLD=Math.min(Math.max(barH*0.35, 24), 60);
+  }
+  measureBar();
+  window.addEventListener('resize', measureBar);
+
+  function isBarOpen(){ return bar.classList.contains('open'); }
+
+  function showBar(){
+    bar.classList.add('open');
+    bar.style.transition='';
+    bar.style.transform='';
+    bar.style.opacity='';
+    bar.inert=false;
+    editBtn.removeAttribute('tabindex');
+    bar.setAttribute('aria-hidden','false');
+  }
+  function hideBar(){
+    bar.classList.remove('open');
+    bar.style.transition='';
+    bar.style.transform='';
+    bar.style.opacity='';
+    bar.inert=true;
+    editBtn.setAttribute('tabindex','-1');
+    bar.setAttribute('aria-hidden','true');
+  }
+  hideBar();
+
+  /* ---------- визуал «потянуть ещё ниже»: панель выезжает снизу ---------- */
+  function setPullVisual(dist){
+    if(!barH){ barH=bar.offsetHeight||1; }
+    var capped=Math.min(dist/barH, 1);
+    var offset=HIDDEN_OFFSET*(1-capped);
+    bar.style.transform='translate(-50%, '+offset+'%)';
+    bar.style.opacity=String(Math.min(capped*2.5, 1));
+  }
+
+  /* ---------- «дно страницы» ---------- */
+  function isAtBottom(){
+    var doc=document.documentElement;
+    var y=window.pageYOffset||doc.scrollTop||0;
+    return (y + window.innerHeight) >= (doc.scrollHeight - 2);
+  }
+
+  /* ---------- жест «докрутил до конца → потянул ещё ниже» ---------- */
+  var touchStartY=null, touchStartX=null, overscrollDist=0, overscrolling=false;
+
+  function cancelOverscroll(){
+    overscrolling=false;
+    overscrollDist=0;
+    touchStartY=null;
+    touchStartX=null;
+    bar.style.transition='';
+    bar.style.transform='';
+    bar.style.opacity='';
+  }
+
+  document.addEventListener('touchstart', function(e){
+    if(isBarOpen()) return;
+    if(!isAtBottom()) return;
+    var t=e.target;
+    if(t && t.closest && t.closest('.buy, .box.s, .ib, .edit-btn')) return;
+    touchStartY=e.touches[0].clientY;
+    touchStartX=e.touches[0].clientX;
+    overscrolling=true;
+    overscrollDist=0;
+    bar.style.transition='none';
+  }, {passive:true});
+
+  document.addEventListener('touchmove', function(e){
+    if(!overscrolling) return;
+    if(!isAtBottom()){ cancelOverscroll(); return; }
+    // Палец идёт ВВЕРХ = пользователь тянет «ещё ниже» по странице
+    var dy=touchStartY - e.touches[0].clientY;
+    var dx=Math.abs(e.touches[0].clientX - touchStartX);
+    if(dy<=0 || (dx>Math.abs(dy) && dx>8)){ cancelOverscroll(); return; }
+    if(e.cancelable) e.preventDefault();
+    overscrollDist=dy;
+    setPullVisual(dy);
+  }, {passive:false});
+
+  document.addEventListener('touchend', function(){
+    if(!overscrolling) return;
+    overscrolling=false;
+    bar.style.transition='';
+    bar.style.transform='';
+    bar.style.opacity='';
+    if(overscrollDist>=THRESHOLD){
+      showBar();
+    }
+    touchStartY=null; touchStartX=null; overscrollDist=0;
+  });
+
+  document.addEventListener('touchcancel', cancelOverscroll);
+
+  /* ---------- колесо мыши для десктопа ---------- */
+  var wheelAccum=0, wheelTimer=null;
+  window.addEventListener('wheel', function(e){
+    if(isBarOpen()){
+      if(e.deltaY<0 && !isAtBottom()) hideBar();
+      return;
+    }
+    if(isAtBottom() && e.deltaY>0){
+      wheelAccum+=e.deltaY;
+      clearTimeout(wheelTimer);
+      wheelTimer=setTimeout(function(){
+        if(wheelAccum>=30) showBar();
+        wheelAccum=0;
+      }, 90);
+    }
+  }, {passive:true});
+
+  /* прокрутка вверх от «дна» — панель убирается */
+  var lastScrollY=window.pageYOffset||0;
+  window.addEventListener('scroll', function(){
+    var cur=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(isBarOpen() && cur < lastScrollY - 40) hideBar();
+    lastScrollY=cur;
+  }, {passive:true});
+
+  /* ---------- открытие/закрытие редактора ---------- */
+  function openSheet(){
+    for(var i=0;i<FIELDS.length;i++){
+      var f=FIELDS[i], n=node(f.k);
+      inputs[f.k].value = n ? n.textContent.trim() : (data[f.k]||'');
+    }
+    back.hidden=false;
+    document.body.style.overflow='hidden';
+    setTimeout(function(){
+      try{ inputs[FIELDS[0].k].focus({preventScroll:true}); }catch(e){ inputs[FIELDS[0].k].focus(); }
+    },60);
+  }
+  function closeSheet(saved){
+    back.hidden=true;
+    document.body.style.overflow='';
+    if(saved){
+      hideBar();
+    }else if(isBarOpen()){
+      try{ editBtn.focus({preventScroll:true}); }catch(e){}
+    }
+  }
+
+  editBtn.addEventListener('click', openSheet);
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    for(var i=0;i<FIELDS.length;i++){
+      var f=FIELDS[i], v=inputs[f.k].value.trim();
+      if(v) data[f.k]=v; else delete data[f.k];
+    }
+    try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+    applyAll();
+    closeSheet(true);
+    toast('Данные обновлены');
+  });
+
+  document.getElementById('sheetClose').addEventListener('click', function(){ closeSheet(false); });
+  document.getElementById('sheetCancel').addEventListener('click', function(){ closeSheet(false); });
+  back.addEventListener('click', function(e){ if(e.target===back) closeSheet(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !back.hidden) closeSheet(false);
+  });
+})();
+</script>
+</body>
+</html>
